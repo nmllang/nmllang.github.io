@@ -1,0 +1,77 @@
+name: pages
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout nmllang.github.io
+        uses: actions/checkout@v4
+        with:
+          path: portal
+          fetch-depth: 0
+
+      - name: Checkout nml-site-kit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/nml-site-kit
+          path: nml-site-kit
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+
+      - name: Sync site-kit
+        working-directory: portal
+        run: python ../nml-site-kit/scripts/sync-site-kit.py
+
+      - name: Install dependencies
+        working-directory: portal
+        run: pip install -r requirements.txt
+
+      - name: Check build
+        working-directory: portal
+        run: python -m unittest discover -s scripts -p "build_test.py" -v
+
+      - name: Build portal
+        working-directory: portal
+        run: python scripts/build.py
+
+      # No Jekyll: dist/ contains the final static site.
+      - name: Stage Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: cp -R portal/dist dist
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/deploy-pages@v4
