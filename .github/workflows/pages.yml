@@ -34,6 +34,7 @@ jobs:
           repository: ${{ github.repository_owner }}/nml-site-kit
           path: nml-site-kit
           fetch-depth: 0
+          token: ${{ secrets.SITE_KIT_TOKEN || github.token }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -47,6 +48,10 @@ jobs:
       - name: Sync site-kit
         working-directory: portal
         run: python ../nml-site-kit/scripts/sync-site-kit.py
+
+      - name: Check site
+        working-directory: portal
+        run: node site-kit/scripts/check-site.mjs .
 
       - name: Install dependencies
         working-directory: portal

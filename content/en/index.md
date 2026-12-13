@@ -16,7 +16,7 @@ NML (Numerical Modeling Language) is a language for numerical modeling. This por
 ## Downloads
 
 - [NForge Studio](https://nforge.cn/): an integrated modeling and development environment.
-- `nml-cli`: a command-line tool; installers are listed in [GitHub Releases](https://github.com/nml-lang/nml-cli/releases) (placeholder).
+- `nml-cli`: a command-line tool; installers are listed in [GitHub Releases](https://github.com/nmllang/nml-cli/releases) (placeholder).
 
 ## Ecosystem
 
@@ -27,5 +27,5 @@ NML (Numerical Modeling Language) is a language for numerical modeling. This por
 ## Community
 
 - Email: [nml@newtonrank.com](mailto:nml@newtonrank.com)
-- [GitHub Discussions](https://github.com/nml-lang/nml/discussions) (placeholder)
-- [Issue tracker](https://github.com/nml-lang/nml/issues)
+- [GitHub Discussions](https://github.com/nmllang/nml/discussions) (placeholder)
+- [Issue tracker](https://github.com/nmllang/nml/issues)

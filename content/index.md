@@ -16,7 +16,7 @@ NML（Numerical Modeling Language）是面向数值建模的语言。本门户�
 ## 下载
 
 - [NForge Studio](https://nforge.cn/)：建模与开发集成环境。
-- `nml-cli`：命令行工具，安装包见 [GitHub Releases](https://github.com/nml-lang/nml-cli/releases)（占位）。
+- `nml-cli`：命令行工具，安装包见 [GitHub Releases](https://github.com/nmllang/nml-cli/releases)（占位）。
 
 ## 生态
 
@@ -27,5 +27,5 @@ NML（Numerical Modeling Language）是面向数值建模的语言。本门户�
 ## 社区
 
 - 邮箱：[nml@newtonrank.com](mailto:nml@newtonrank.com)
-- [GitHub Discussions](https://github.com/nml-lang/nml/discussions)（占位）
-- [Issue 跟踪](https://github.com/nml-lang/nml/issues)
+- [GitHub Discussions](https://github.com/nmllang/nml/discussions)（占位）
+- [Issue 跟踪](https://github.com/nmllang/nml/issues)

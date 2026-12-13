@@ -20,6 +20,8 @@ python ../nml-site-kit/scripts/sync-site-kit.py
 
 同步是复制而非 symlink/junction；脚本会在 `site-kit/SOURCE_SHA` 中记录工具包短提交号，便于追踪版本。`site-kit/` 已写入 `.gitignore`，无需提交。
 
+`nml-site-kit` 默认是公开仓；若为私有仓，需设置仓库 secret `SITE_KIT_TOKEN` 供 CI 检出。
+
 ## 本地构建与测试
 
 ```bash
