@@ -18,6 +18,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # configure-pages reads the Pages site metadata via the API.
+      pages: read
     steps:
       - name: Checkout nmllang.github.io
         uses: actions/checkout@v4
@@ -37,6 +41,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
       - name: Configure Pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
