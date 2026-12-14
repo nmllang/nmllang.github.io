@@ -1,31 +1,42 @@
 ---
+id: home
+title: NML · 数值建模语言
+description: 用 NML 描述材料属性、方程和求解流程。
+status: draft
+nml_version: "0.5"
+bilingual: true
 canonical: /
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
-# NML 门户
+# NML 数值建模语言
 
-NML（Numerical Modeling Language）是面向数值建模的语言。本门户汇总语言规范、主书与基准，方便查阅、下载和参与社区协作。
+用材料、方程和求解步骤描述物理问题。NML 将模型与特定后端生成的代码分开，让读者可以直接核对数学含义。
 
-## 入口
+[阅读 v0.5 规范草案](https://spec.nml-lang.org/v0.5/)
 
-- [规范](https://spec.nml-lang.org/v0.5/)：NML v0.5 规范。
-- [主书](https://book.nml-lang.org/)：筹备中。
-- [基准](https://benchmarks.nml-lang.org/)：筹备中。
+## 从热传导问题开始
 
-## 下载
+下面的语法片段声明了导热系数 `k`、比热容 `cp`、密度 `rho` 和初始温度 `t0`。完整模型还需要方程与边界条件。
 
-- [NForge Studio](https://nforge.cn/)：建模与开发集成环境。
-- `nml-cli`：命令行工具，安装包见 [GitHub Releases](https://github.com/nmllang/nml-cli/releases)（占位）。
+```nml
+formula heat: domain
+  material(
+    k  = 1.0,
+    cp = 1000,
+    rho = 7800
+  )
+  parameter(t0 = 300.0)
+```
 
-## 生态
+## 快速入门
 
-- NForge Studio：面向 NML 的集成开发环境。
-- `nml-cli`：项目创建、校验与构建的命令行工具。
-- GiD 接口：连接 GiD 前处理与 NML 模型的桥接组件（规划中）。
+先看[语言规范 §3.2](https://spec.nml-lang.org/v0.5/language-spec/) 中的原始示例，再对照 [EBNF 语法](https://spec.nml-lang.org/v0.5/ebnf/) 阅读声明。主书和基准测试集正在筹备中。
+
+## 工具与下载
+
+NForge Studio 提供建模环境，`nml-cli` 用于校验和构建项目。下载地址待确认。GiD 前处理接口正在规划中。
 
 ## 社区
 
-- 邮箱：[nml@newtonrank.com](mailto:nml@newtonrank.com)
-- [GitHub Discussions](https://github.com/nmllang/nml/discussions)（占位）
-- [Issue 跟踪](https://github.com/nmllang/nml/issues)
+欢迎将规范章节号、最小示例和预期行为发到 [nml@newtonrank.com](mailto:nml@newtonrank.com)。

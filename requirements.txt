@@ -1,1 +1,1 @@
--r site-kit/requirements.txt
+-r site-kit/requirements.lock

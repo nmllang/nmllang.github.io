@@ -18,7 +18,7 @@
 python ../nml-site-kit/scripts/sync-site-kit.py
 ```
 
-同步是复制而非 symlink/junction；脚本会在 `site-kit/SOURCE_SHA` 中记录工具包短提交号，便于追踪版本。`site-kit/` 已写入 `.gitignore`，无需提交。
+同步是复制而非 symlink/junction；脚本会在 `site-kit/SOURCE_SHA` 中记录工具包完整提交号，便于追踪版本。`site-kit/` 已写入 `.gitignore`，无需提交。
 
 `nml-site-kit` 默认是公开仓；若为私有仓，需设置仓库 secret `SITE_KIT_TOKEN` 供 CI 检出。
 
@@ -26,7 +26,7 @@ python ../nml-site-kit/scripts/sync-site-kit.py
 
 ```bash
 pip install -r requirements.txt
-python -m unittest discover -s scripts -p "build_test.py" -v
+python -m unittest discover -s scripts -p "*_test.py" -v
 python scripts/build.py
 ```
 
@@ -35,3 +35,14 @@ python scripts/build.py
 ## 发布
 
 GitHub Actions 在 PR 上执行同步、依赖安装、单测与构建检查；在 `main` 推送时额外执行 `configure-pages → upload-pages-artifact(path: dist) → deploy-pages`。发布产物直接来自 `dist/`，不经过 Jekyll。
+
+## 发布前检查
+
+`site-kit.lock` 必须指向已验证的工具包提交。本地跨仓联调时允许 `python ../nml-site-kit/scripts/sync-site-kit.py --local`。在同步后进入 `site-kit` 执行 `npm ci` 和 `npx playwright install chromium`，再回到本站根目录运行以下命令。
+
+```sh
+python site-kit/scripts/check-output.py dist content https://nml-lang.org
+node site-kit/tests/rendered.spec.mjs dist
+```
+
+热传导示例节选自 v0.5 语言规范 §3.2，未作为完整 CLI 程序验证。页面使用同一个 id 配对中英文译文。

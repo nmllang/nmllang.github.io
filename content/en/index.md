@@ -1,31 +1,42 @@
 ---
+id: home
+title: NML · Numerical Modeling Language
+description: Describe material properties, equations and workflows in NML.
+status: draft
+nml_version: "0.5"
+bilingual: true
 canonical: /en/
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
-# NML Portal
+# Numerical Modeling Language
 
-NML (Numerical Modeling Language) is a language for numerical modeling. This portal collects the specification, the main book, and benchmarks, with links to downloads and community channels.
+Describe a physical problem in terms of materials, equations and solver steps. NML separates the model from the code generated for a specific backend.
 
-## Entry points
+[Read the v0.5 draft specification](https://spec.nml-lang.org/v0.5/)
 
-- [Specification](https://spec.nml-lang.org/v0.5/): the NML v0.5 specification.
-- [Main book](https://book.nml-lang.org/): in preparation.
-- [Benchmarks](https://benchmarks.nml-lang.org/): in preparation.
+## Heat conduction
 
-## Downloads
+The following syntax excerpt declares thermal conductivity `k`, specific heat `cp`, density `rho` and initial temperature `t0`. A complete model also needs equations and boundary conditions.
 
-- [NForge Studio](https://nforge.cn/): an integrated modeling and development environment.
-- `nml-cli`: a command-line tool; installers are listed in [GitHub Releases](https://github.com/nmllang/nml-cli/releases) (placeholder).
+```nml
+formula heat: domain
+  material(
+    k  = 1.0,
+    cp = 1000,
+    rho = 7800
+  )
+  parameter(t0 = 300.0)
+```
 
-## Ecosystem
+## Getting started
 
-- NForge Studio: an integrated development environment for NML.
-- `nml-cli`: a command-line tool for project creation, validation, and builds.
-- GiD interface: a bridge between GiD preprocessing and NML models (planned).
+Start with [§3.2 of the language draft](https://spec.nml-lang.org/v0.5/language-spec/) for the original example. Use the [grammar](https://spec.nml-lang.org/v0.5/ebnf/) to read declarations. The book and benchmarks are in preparation.
+
+## Tools and downloads
+
+NForge Studio is the modeling environment. The `nml-cli` tool checks and builds projects. Download links are pending confirmation. A GiD preprocessing interface is planned.
 
 ## Community
 
-- Email: [nml@newtonrank.com](mailto:nml@newtonrank.com)
-- [GitHub Discussions](https://github.com/nmllang/nml/discussions) (placeholder)
-- [Issue tracker](https://github.com/nmllang/nml/issues)
+Email [nml@newtonrank.com](mailto:nml@newtonrank.com) with a specification section, a minimal example and the behavior you expected.

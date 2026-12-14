@@ -8,7 +8,7 @@ TEMPLATE = (
     '<html lang="{{ lang }}"><head>'
     '<link rel="stylesheet" href="/assets/css/spec.css">'
     '<link rel="stylesheet" href="/assets/css/portal.css"></head>'
-    "<body>{{ body }}</body></html>"
+    "<body>{{ body|safe }}</body></html>"
 )
 
 
@@ -19,8 +19,8 @@ class BuildSiteTest(unittest.TestCase):
             (root / "content" / "en").mkdir(parents=True)
             (root / "templates").mkdir()
             (root / "templates" / "base.html").write_text(TEMPLATE, encoding="utf-8")
-            (root / "content" / "index.md").write_text("---\ncanonical: /\n---\n# NML\n", encoding="utf-8")
-            (root / "content" / "en" / "index.md").write_text("---\ncanonical: /en/\n---\n# NML\n", encoding="utf-8")
+            (root / "content" / "index.md").write_text("---\nid: home\ntitle: NML\nupdated: 2026-12-14\nnml_version: '0.5'\nstatus: draft\ncanonical: /\n---\n# NML\n", encoding="utf-8")
+            (root / "content" / "en" / "index.md").write_text("---\nid: home\ntitle: NML\nupdated: 2026-12-14\nnml_version: '0.5'\nstatus: draft\ncanonical: /en/\n---\n# NML\n", encoding="utf-8")
             (root / "content" / "CNAME").write_text("nml-lang.org\n", encoding="utf-8")
             out = build_site(root)
             self.assertTrue((out / "index.html").is_file())

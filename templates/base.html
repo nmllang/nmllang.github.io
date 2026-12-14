@@ -2,15 +2,27 @@
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NML — Numerical Modeling Language</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ meta.title }}</title>
+  <meta name="description" content="{{ meta.description }}">
+  <meta property="og:title" content="{{ meta.title }}">
+  <meta property="og:description" content="{{ meta.description }}">
+  <meta property="og:url" content="{{ base_url }}{{ meta.canonical }}">
+  <link rel="canonical" href="{{ base_url }}{{ meta.canonical }}">
+  {% if mirror %}
+  <link rel="alternate" hreflang="zh" href="{{ base_url }}{{ zh_url }}">
+  <link rel="alternate" hreflang="en" href="{{ base_url }}{{ en_url }}">
+  {% endif %}
+  <link rel="icon" href="/assets/icons/nml.svg">
   <link rel="stylesheet" href="/assets/css/spec.css">
   <link rel="stylesheet" href="/assets/css/portal.css">
   <script src="/assets/js/theme.js"></script>
 </head>
 <body>
-  <header><a href="/">NML</a> · <a href="/en/">English</a></header>
-  <main>{{ body }}</main>
-  <footer>nml-lang.org · <a href="mailto:nml@newtonrank.com">nml@newtonrank.com</a></footer>
+  <header><a class="brand" href="{{ '/en/' if lang == 'en' else '/' }}">NML</a>
+    {% if mirror %}<a href="{{ mirror }}" lang="{{ 'zh' if lang == 'en' else 'en' }}">{{ '中文' if lang == 'en' else 'English' }}</a>{% endif %}
+  </header>
+  <main>{{ body|safe }}</main>
+  <footer>nml-lang.org <a href="mailto:nml@newtonrank.com">nml@newtonrank.com</a></footer>
 </body>
 </html>

@@ -29,10 +29,18 @@ jobs:
           path: portal
           fetch-depth: 0
 
+      - name: Read locked kit revision
+        id: kit
+        run: |
+          sha=$(cat portal/site-kit.lock)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
       - name: Checkout nml-site-kit
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/nml-site-kit
+          ref: ${{ steps.kit.outputs.sha }}
           path: nml-site-kit
           fetch-depth: 0
           token: ${{ secrets.SITE_KIT_TOKEN || github.token }}
@@ -55,6 +63,12 @@ jobs:
         working-directory: portal
         run: python ../nml-site-kit/scripts/sync-site-kit.py
 
+      - name: Install browser runtime
+        working-directory: portal/site-kit
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
       - name: Check site
         working-directory: portal
         run: node site-kit/scripts/check-site.mjs .
@@ -65,11 +79,18 @@ jobs:
 
       - name: Check build
         working-directory: portal
-        run: python -m unittest discover -s scripts -p "build_test.py" -v
+        run: python -m unittest discover -s scripts -p "*_test.py" -v
 
       - name: Build portal
         working-directory: portal
         run: python scripts/build.py
+
+      - name: Verify portal output
+        working-directory: portal
+        run: |
+          python site-kit/scripts/check-output.py dist content https://nml-lang.org
+          node site-kit/tests/rendered.spec.mjs dist
+          test "$(cat dist/CNAME)" = nml-lang.org
 
       # No Jekyll: dist/ contains the final static site.
       - name: Stage Pages artifact
