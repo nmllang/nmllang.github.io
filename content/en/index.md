@@ -31,7 +31,7 @@ formula heat: domain
 
 ## Getting started
 
-Start with [§3.2 of the language draft](https://spec.nml-lang.org/v0.5/language-spec/lexical/#spec-3-2-注释) for the original example. Use the [grammar](https://spec.nml-lang.org/v0.5/ebnf/) to read declarations. The book and benchmarks are in preparation.
+For a full introduction, read the [NML Theory and Practice tutorial](https://book.nml-lang.org/). To check a rule, see the example in [§3.2 of the language draft](https://spec.nml-lang.org/v0.5/language-spec/lexical/#spec-3-2-注释) and read declarations against the [grammar](https://spec.nml-lang.org/v0.5/ebnf/). Benchmarks are in preparation.
 
 ## Tools and downloads
 

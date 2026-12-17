@@ -31,7 +31,7 @@ formula heat: domain
 
 ## 快速入门
 
-先看[语言规范 §3.2](https://spec.nml-lang.org/v0.5/language-spec/lexical/#spec-3-2-注释) 中的原始示例，再对照 [EBNF 语法](https://spec.nml-lang.org/v0.5/ebnf/) 阅读声明。主书和基准测试集正在筹备中。
+系统学习请看[《NML 理论与实践》教程](https://book.nml-lang.org/)；查条款则看[语言规范 §3.2](https://spec.nml-lang.org/v0.5/language-spec/lexical/#spec-3-2-注释) 的示例，并对照 [EBNF 语法](https://spec.nml-lang.org/v0.5/ebnf/) 阅读声明。基准测试集正在筹备中。
 
 ## 工具与下载
 
