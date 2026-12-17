@@ -31,11 +31,11 @@ formula heat: domain
 
 ## 快速入门
 
-先看[语言规范 §3.2](https://spec.nml-lang.org/v0.5/language-spec/) 中的原始示例，再对照 [EBNF 语法](https://spec.nml-lang.org/v0.5/ebnf/) 阅读声明。主书和基准测试集正在筹备中。
+先看[语言规范 §3.2](https://spec.nml-lang.org/v0.5/language-spec/lexical/#spec-3-2-注释) 中的原始示例，再对照 [EBNF 语法](https://spec.nml-lang.org/v0.5/ebnf/) 阅读声明。主书和基准测试集正在筹备中。
 
 ## 工具与下载
 
-NForge Studio 提供建模环境，`nml-cli` 用于校验和构建项目。下载地址待确认。GiD 前处理接口正在规划中。
+NForge Studio 提供建模环境，NForge Core 用于校验和构建项目。请到 [NForge Cloud](https://nforge.cn/) 注册并下载 NForge Studio。GiD 前处理接口正在规划中。
 
 ## 社区
 

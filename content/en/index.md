@@ -31,11 +31,11 @@ formula heat: domain
 
 ## Getting started
 
-Start with [§3.2 of the language draft](https://spec.nml-lang.org/v0.5/language-spec/) for the original example. Use the [grammar](https://spec.nml-lang.org/v0.5/ebnf/) to read declarations. The book and benchmarks are in preparation.
+Start with [§3.2 of the language draft](https://spec.nml-lang.org/v0.5/language-spec/lexical/#spec-3-2-注释) for the original example. Use the [grammar](https://spec.nml-lang.org/v0.5/ebnf/) to read declarations. The book and benchmarks are in preparation.
 
 ## Tools and downloads
 
-NForge Studio is the modeling environment. The `nml-cli` tool checks and builds projects. Download links are pending confirmation. A GiD preprocessing interface is planned.
+NForge Studio is the modeling environment, and NForge Core checks and builds projects. Register and download NForge Studio from [NForge Cloud](https://nforge.cn/). A GiD preprocessing interface is planned.
 
 ## Community
 
