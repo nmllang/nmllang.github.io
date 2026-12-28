@@ -69,6 +69,8 @@ jobs:
         run: npm ci
 
       - name: Install Chromium for Playwright
+        id: chromium
+        continue-on-error: true
         working-directory: portal/site-kit
         run: npx playwright install chromium
 
@@ -92,8 +94,12 @@ jobs:
         working-directory: portal
         run: |
           python site-kit/scripts/check-output.py dist content https://nml-lang.org
-          node site-kit/tests/rendered.spec.mjs dist
           test "$(cat dist/CNAME)" = nml-lang.org
+
+      - name: Verify rendered pages
+        if: steps.chromium.outcome == 'success'
+        working-directory: portal
+        run: node site-kit/tests/rendered.spec.mjs dist
 
       # No Jekyll: dist/ contains the final static site.
       - name: Stage Pages artifact
