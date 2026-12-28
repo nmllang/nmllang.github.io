@@ -1,28 +1,30 @@
 # nmllang.github.io
 
-`nml-lang.org` 门户仓库。构建脚本把 `content/` 下的中英文 Markdown 渲染为静态首页，发布到 GitHub Pages；样式与脚本来自 `nml-site-kit`，不启用 Jekyll。
+[简体中文](README.zh-CN.md) | English
 
-## 目录约定
+Repository for the `nml-lang.org` portal. The build script renders the Chinese and English Markdown under `content/` into a static homepage and publishes it to GitHub Pages; styles and scripts come from `nml-site-kit`, and Jekyll is not used.
 
-- `content/`：首页源文件；`index.md` 为中文首页，`en/index.md` 为英文首页，`CNAME` 提供自定义域名。
-- `templates/base.html`：共享页面骨架。
-- `scripts/build.py`：构建入口，输出 `dist/`。
-- `scripts/build_test.py`：构建单元测试。
-- `site-kit/`：从同级 `nml-site-kit/` 复制而来，属于生成目录，不提交。
+## Directory layout
 
-## 同步 site-kit
+- `content/`: homepage sources; `index.md` is the Chinese homepage, `en/index.md` is the English homepage, and `CNAME` provides the custom domain.
+- `templates/base.html`: shared page skeleton.
+- `scripts/build.py`: build entry point, outputting `dist/`.
+- `scripts/build_test.py`: build unit tests.
+- `site-kit/`: copied from the sibling `nml-site-kit/`; a generated directory that is not committed.
 
-`nml-site-kit/` 是本仓的同级独立仓库。首次构建或工具包更新后，在本仓根目录执行：
+## Syncing site-kit
+
+`nml-site-kit/` is a standalone sibling repository. On the first build or after a toolkit update, run from this repository's root:
 
 ```bash
 python ../nml-site-kit/scripts/sync-site-kit.py
 ```
 
-同步是复制而非 symlink/junction；脚本会在 `site-kit/SOURCE_SHA` 中记录工具包完整提交号，便于追踪版本。`site-kit/` 已写入 `.gitignore`，无需提交。
+Syncing copies files rather than creating a symlink/junction; the script records the toolkit's full commit SHA in `site-kit/SOURCE_SHA` for version tracking. `site-kit/` is listed in `.gitignore` and should not be committed.
 
-`nml-site-kit` 默认是公开仓；若为私有仓，需设置仓库 secret `SITE_KIT_TOKEN` 供 CI 检出。
+`nml-site-kit` is public by default; if it is made private, set the repository secret `SITE_KIT_TOKEN` so CI can check it out.
 
-## 本地构建与测试
+## Local build and tests
 
 ```bash
 pip install -r requirements.txt
@@ -30,19 +32,19 @@ python -m unittest discover -s scripts -p "*_test.py" -v
 python scripts/build.py
 ```
 
-构建成功后产物位于 `dist/`，包含 `index.html`、`en/index.html`、`CNAME` 以及从 `site-kit/assets` 复制的静态资源。`dist/` 已写入 `.gitignore`。
+On success, the output is in `dist/`, containing `index.html`, `en/index.html`, `CNAME`, and static assets copied from `site-kit/assets`. `dist/` is listed in `.gitignore`.
 
-## 发布
+## Publishing
 
-GitHub Actions 在 PR 上执行同步、依赖安装、单测与构建检查；在 `main` 推送时额外执行 `configure-pages → upload-pages-artifact(path: dist) → deploy-pages`。发布产物直接来自 `dist/`，不经过 Jekyll。
+GitHub Actions runs syncing, dependency installation, unit tests, and a build check on pull requests; on pushes to `main` it additionally runs `configure-pages → upload-pages-artifact(path: dist) → deploy-pages`. The published site comes directly from `dist/`, without Jekyll.
 
-## 发布前检查
+## Pre-release checks
 
-`site-kit.lock` 必须指向已验证的工具包提交。本地跨仓联调时允许 `python ../nml-site-kit/scripts/sync-site-kit.py --local`。在同步后进入 `site-kit` 执行 `npm ci` 和 `npx playwright install chromium`，再回到本站根目录运行以下命令。
+`site-kit.lock` must point to a verified toolkit commit. For local cross-repo integration, `python ../nml-site-kit/scripts/sync-site-kit.py --local` is allowed. After syncing, enter `site-kit` to run `npm ci` and `npx playwright install chromium`, then return to this site's root and run:
 
 ```sh
 python site-kit/scripts/check-output.py dist content https://nml-lang.org
 node site-kit/tests/rendered.spec.mjs dist
 ```
 
-热传导示例节选自 v0.5 语言规范 §3.2，未作为完整 CLI 程序验证。页面使用同一个 id 配对中英文译文。
+The heat-conduction example is excerpted from §3.2 of the v0.5 language specification and has not been verified as a complete CLI program. The Chinese and English pages use matching IDs to pair translations.
