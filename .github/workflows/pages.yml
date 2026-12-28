@@ -68,7 +68,7 @@ jobs:
         working-directory: portal/site-kit
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
 
       - name: Check site
         working-directory: portal
