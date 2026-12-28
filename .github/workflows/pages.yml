@@ -64,11 +64,13 @@ jobs:
         working-directory: portal
         run: python ../nml-site-kit/scripts/sync-site-kit.py
 
-      - name: Install browser runtime
+      - name: Install npm dependencies for site-kit
         working-directory: portal/site-kit
-        run: |
-          npm ci
-          npx playwright install chromium
+        run: npm ci
+
+      - name: Install Chromium for Playwright
+        working-directory: portal/site-kit
+        run: npx playwright install chromium
 
       - name: Check site
         working-directory: portal
