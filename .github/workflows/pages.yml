@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       # configure-pages reads the Pages site metadata via the API.
@@ -69,8 +69,6 @@ jobs:
         run: npm ci
 
       - name: Install Chromium for Playwright
-        id: chromium
-        continue-on-error: true
         working-directory: portal/site-kit
         run: npx playwright install chromium
 
@@ -97,7 +95,6 @@ jobs:
           test "$(cat dist/CNAME)" = nml-lang.org
 
       - name: Verify rendered pages
-        if: steps.chromium.outcome == 'success'
         working-directory: portal
         run: node site-kit/tests/rendered.spec.mjs dist
 
