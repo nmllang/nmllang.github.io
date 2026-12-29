@@ -35,7 +35,7 @@ formula heat: domain
 
 ## 工具与下载
 
-NForge Studio 提供建模环境，NForge Core 用于校验和构建项目。请到 [NForge Cloud](https://nforge.cn/) 注册并下载 NForge Studio。GiD 前处理接口正在规划中。
+NForge Studio 提供建模环境，NForge Core 用于校验和构建项目。请到 [NForge Cloud](https://nforge.cn/) 注册并下载 NForge Studio。GiD 前后处理已作为组件集成于 NForge Studio，并通过 NewtonRank 提供授权许可，详见 [GiD 集成](https://www.newtonrank.com/gid.html)。
 
 ## 社区
 

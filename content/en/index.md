@@ -35,7 +35,7 @@ For a full introduction, read the [NML Theory and Practice tutorial](https://boo
 
 ## Tools and downloads
 
-NForge Studio is the modeling environment, and NForge Core checks and builds projects. Register and download NForge Studio from [NForge Cloud](https://nforge.cn/). A GiD preprocessing interface is planned.
+NForge Studio is the modeling environment, and NForge Core checks and builds projects. Register and download NForge Studio from [NForge Cloud](https://nforge.cn/). GiD pre- and post-processing is integrated into NForge Studio, with licences available through NewtonRank; see [GiD integration](https://www.newtonrank.com/gid.html).
 
 ## Community
 
