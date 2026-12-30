@@ -48,3 +48,7 @@ node site-kit/tests/rendered.spec.mjs dist
 ```
 
 The heat-conduction example is excerpted from §3.2 of the v0.5 language specification and has not been verified as a complete CLI program. The Chinese and English pages use matching IDs to pair translations.
+
+## License
+
+Copyright (c) 2026 NewtonRank (理秩科技). Code, scripts, and templates in this repository are licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0); see [LICENSE](LICENSE) and [NOTICE](NOTICE). Documentation text originating from the NML specification and book remains under CC BY 4.0, and third-party assets (such as KaTeX, MIT) retain their respective licenses.

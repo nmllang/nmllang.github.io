@@ -48,3 +48,7 @@ node site-kit/tests/rendered.spec.mjs dist
 ```
 
 热传导示例节选自 v0.5 语言规范 §3.2，未作为完整 CLI 程序验证。页面使用同一个 id 配对中英文译文。
+
+## 许可证
+
+版权所有 (c) 2026 NewtonRank (理秩科技)。本仓库的代码、脚本与模板采用 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。引自 NML 规范与书稿的文档正文仍适用 CC BY 4.0；第三方资源（如 KaTeX，MIT）保留各自原许可。
